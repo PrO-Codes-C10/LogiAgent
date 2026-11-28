@@ -1,4 +1,4 @@
-# 📦 LogiAgent: AI-Powered Logistics & Shipment Tracking Agent
+# LogiAgent: AI-Powered Logistics & Shipment Tracking Agent
 
 [![LogiAgent CI](https://github.com/PrO-Codes-C10/LogiAgent/actions/workflows/ci.yml/badge.svg)](https://github.com/PrO-Codes-C10/LogiAgent/actions/workflows/ci.yml)
 ![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
@@ -9,7 +9,7 @@
 
 ---
 
-## 🌟 Overview (Explained Simply)
+## Overview (Explained Simply)
 
 Imagine you ordered a package online. Usually, you have to open an app, copy a tracking number, find a tracking page, wonder why it says "In Transit", and call support if there is a delay.
 
@@ -21,25 +21,25 @@ Imagine you ordered a package online. Usually, you have to open an app, copy a t
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
-    User([👤 User / Support Agent]) -->|Natural Language Query| Agent[🤖 LogiAgent Orchestrator]
+    User([User / Support Agent]) -->|Natural Language Query| Agent[LogiAgent Orchestrator]
     
     subgraph Backend_Tools [4 Orchestrated Backend Tools]
-        T1["📍 Tool 1: track_shipment<br/>(Status, Carrier & Route Checkpoints)"]
-        T2["🛰️ Tool 2: calculate_eta_and_distance<br/>(Live GPS + Haversine Formula)"]
-        T3["⚠️ Tool 3: report_shipment_issue<br/>(Damage/Delay Exception Tickets)"]
-        T4["🔒 Tool 4: get_customer_support_info<br/>(Carrier Helpline + PII Masking)"]
+        T1["Tool 1: track_shipment<br/>(Status, Carrier & Route Checkpoints)"]
+        T2["Tool 2: calculate_eta_and_distance<br/>(Live GPS + Haversine Formula)"]
+        T3["Tool 3: report_shipment_issue<br/>(Damage/Delay Exception Tickets)"]
+        T4["Tool 4: get_customer_support_info<br/>(Carrier Helpline + PII Masking)"]
     end
 
     Agent -->|Orchestrates| Backend_Tools
-    Backend_Tools -->|Queries & Updates| DB[(🗄️ Relational Database<br/>SQLite / SQLAlchemy)]
+    Backend_Tools -->|Queries & Updates| DB[(Relational Database<br/>SQLite / SQLAlchemy)]
     
     subgraph Security_and_Geo [Core Algorithms]
-        GEO["📐 Haversine Geodesic Engine<br/>R = 6371 km | Great Circle Distance"]
-        PII["🛡️ PII Masker<br/>Email, Phone & Address Obfuscation"]
+        GEO["Haversine Geodesic Engine<br/>R = 6371 km | Great Circle Distance"]
+        PII["PII Masker<br/>Email, Phone & Address Obfuscation"]
     end
     
     T2 --> GEO
@@ -48,7 +48,7 @@ flowchart TD
 
 ---
 
-## 🎯 Key Project Features
+## Key Project Features
 
 ### 1. 4 Orchestrated Backend Tools
 - **`track_shipment`**: Fetches real-time status (`IN_TRANSIT`, `OUT_FOR_DELIVERY`, `DELAYED`, `DELIVERED`), carrier info, and chronological checkpoint journey.
@@ -88,7 +88,7 @@ Covering all core logic before deployment:
 
 ---
 
-## 📁 Project File Structure
+## Project File Structure
 
 ```text
 LogiAgent/
@@ -129,7 +129,7 @@ LogiAgent/
 
 ---
 
-## 🚀 Quickstart Guide
+## Quickstart Guide
 
 ### 1. Clone or Open the Repository
 ```bash
@@ -161,7 +161,7 @@ cp .env.example .env
 
 ---
 
-## 🧪 Running Unit Tests
+## Running Unit Tests
 
 Run the full suite of **9 unit tests**:
 
@@ -186,7 +186,7 @@ tests/test_pii.py::test_mask_pii_dictionary_recursive PASSED             [100%]
 
 ---
 
-## 💻 Running the Application
+## Running the Application
 
 ### Option A: Run the Automated Showcase (All 4 Tools)
 ```bash
@@ -206,7 +206,7 @@ Try asking:
 
 ---
 
-## 📤 Step-by-Step GitHub Deployment Guide
+## Step-by-Step GitHub Deployment Guide
 
 Follow these exact steps to push this project to your GitHub account:
 
@@ -234,10 +234,9 @@ git branch -M main
 git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/LogiAgent.git
 git push -u origin main
 ```
-
-🎉 **Congratulations! Your project is now live on GitHub!**
+ **Congratulations! Your project is now live on GitHub!**
 
 ---
 
-## 📄 License
+## License
 This project is open-source under the MIT License.
