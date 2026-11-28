@@ -7,19 +7,15 @@
 
 > **An intelligent agent that tracks parcels, computes real-time geodesic ETAs from live GPS data streams, registers exception tickets, and protects sensitive customer data via PII masking.**
 
----
+## Overview of this project in simple way
 
-## Overview (Explained Simply)
-
-Imagine you ordered a package online. Usually, you have to open an app, copy a tracking number, find a tracking page, wonder why it says "In Transit", and call support if there is a delay.
+Imagine you ordered a package(or material from **supplier company**) online. Usually, you have to open an app or website of particular logistic that your shipment is coming, copy a tracking number(also called **Docket number** or **LR number**), find a tracking page, wonder why it says "In Transit", and call support if there is a delay.
 
 **LogiAgent** acts like an intelligent logistics assistant working at the shipping headquarters:
 1. You can talk to it naturally: *"Where is my package PKG-1001?"* or *"When will PKG-1001 arrive?"*
 2. It looks at the real database and uses **4 backend tools** to get exact answers.
-3. It takes the **live GPS satellite coordinates** of the delivery truck and destination city, uses a mathematical formula called the **Haversine formula** to measure real curvature-adjusted Earth distance, and estimates the exact arrival time.
+3. It takes the **live GPS satellite coordinates** of the delivery truck and destination city, uses a mathematical formula called the **Haversine formula** to measure real curvature adjusted Earth distance, and estimates the exact arrival time.
 4. When customer or courier details are displayed, it automatically **masks personal data (PII)** like phone numbers, street addresses, and emails so private information is never leaked.
-
----
 
 ## System Architecture
 
@@ -127,116 +123,5 @@ LogiAgent/
 └── README.md                  # Project documentation
 ```
 
----
-
-## Quickstart Guide
-
-### 1. Clone or Open the Repository
-```bash
-git clone https://github.com/<your-username>/LogiAgent.git
-cd LogiAgent
-```
-
-### 2. Set Up a Virtual Environment (Recommended)
-```bash
-python -m venv venv
-
-# On Windows:
-venv\Scripts\activate
-
-# On macOS/Linux:
-source venv/bin/activate
-```
-
-### 3. Install Dependencies
-```bash
-python -m pip install -r requirements.txt
-```
-
-### 4. Configure Environment Variables (Optional)
-```bash
-cp .env.example .env
-```
-*(If you do not have an OpenAI API key, LogiAgent automatically runs in deterministic autonomous orchestration mode out of the box!)*
-
----
-
-## Running Unit Tests
-
-Run the full suite of **9 unit tests**:
-
-```bash
-python -m pytest tests/ -v
-```
-
-Expected output:
-```text
-tests/test_eta.py::test_calculate_eta_standard PASSED                    [ 11%]
-tests/test_eta.py::test_calculate_eta_invalid_inputs PASSED              [ 22%]
-tests/test_eta.py::test_calculate_eta_future_timestamp_with_delay PASSED [ 33%]
-tests/test_geo.py::test_haversine_known_coordinates PASSED               [ 44%]
-tests/test_geo.py::test_haversine_same_coordinates_zero_distance PASSED  [ 55%]
-tests/test_geo.py::test_haversine_invalid_coordinates_raises_error PASSED [ 66%]
-tests/test_pii.py::test_mask_email_formats PASSED                        [ 77%]
-tests/test_pii.py::test_mask_phone_number_formats PASSED                 [ 88%]
-tests/test_pii.py::test_mask_pii_dictionary_recursive PASSED             [100%]
-
-============================== 9 passed in 0.48s ==============================
-```
-
----
-
-## Running the Application
-
-### Option A: Run the Automated Showcase (All 4 Tools)
-```bash
-python main.py --demo
-```
-
-### Option B: Interactive Terminal Assistant
-```bash
-python main.py
-```
-
-Try asking:
-- `"Where is package PKG-1001 right now?"`
-- `"What is the ETA for shipment PKG-1001?"`
-- `"Package PKG-1002 was damaged during delivery, please report an issue."`
-- `"Can you provide the carrier support phone and recipient details for PKG-1004?"`
-
----
-
-## Step-by-Step GitHub Deployment Guide
-
-Follow these exact steps to push this project to your GitHub account:
-
-### Step 1: Initialize Git in your project folder
-```bash
-git init
-```
-
-### Step 2: Add all files & make your initial commit
-```bash
-git add .
-git commit -m "feat: initial commit for LogiAgent with 4 orchestrated tools, Haversine ETA, and 9 unit tests"
-```
-
-### Step 3: Create a new repository on GitHub
-1. Go to [github.com/new](https://github.com/new).
-2. Repository name: `LogiAgent`.
-3. Set visibility to **Public** (or **Private**).
-4. Leave *"Add a README"*, *".gitignore"*, and *"license"* **UNCHECKED** (since we already have them).
-5. Click **Create repository**.
-
-### Step 4: Link and Push to GitHub
-```bash
-git branch -M main
-git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/LogiAgent.git
-git push -u origin main
-```
- **Congratulations! Your project is now live on GitHub!**
-
----
-
 ## License
-This project is open-source under the MIT License. i was pated this in my github whether requiter tell that this is a fake or real where shoul i change properly to coverup i capied from ai tools 
+This project is open-source under the MIT License.
