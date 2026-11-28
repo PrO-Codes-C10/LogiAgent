@@ -18,9 +18,7 @@ Imagine you ordered a package online. Usually, you have to open an app, copy a t
 2. It looks at the real database and uses **4 backend tools** to get exact answers.
 3. It takes the **live GPS satellite coordinates** of the delivery truck and destination city, uses a mathematical formula called the **Haversine formula** to measure real curvature-adjusted Earth distance, and estimates the exact arrival time.
 4. When customer or courier details are displayed, it automatically **masks personal data (PII)** like phone numbers, street addresses, and emails so private information is never leaked.
-
 ---
-
 ## System Architecture
 
 ```mermaid
@@ -49,7 +47,6 @@ flowchart TD
 ---
 
 ## Key Project Features
-
 ### 1. 4 Orchestrated Backend Tools
 - **`track_shipment`**: Fetches real-time status (`IN_TRANSIT`, `OUT_FOR_DELIVERY`, `DELAYED`, `DELIVERED`), carrier info, and chronological checkpoint journey.
 - **`calculate_eta_and_distance`**: Gathers current live GPS telemetry (`latitude`, `longitude`) and destination coordinates, executing the Haversine formula to calculate geodesic distance in km/miles and projected arrival time.
